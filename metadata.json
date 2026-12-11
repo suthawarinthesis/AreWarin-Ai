@@ -1,0 +1,6 @@
+{
+  "name": "AreWarin AI",
+  "description": "Personal AI Learning Companion with Biology Intelligence, Visual Learning Engine, AI Teaching Studio, Smart Study Planner, Timetable, and Learning Memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

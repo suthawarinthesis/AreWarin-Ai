@@ -1,0 +1,189 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated learner profile, preferences, depth level, memory toggle, and usage counters.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching path owner." },
+        "displayName": { "type": "string", "description": "Learner display name." },
+        "firstName": { "type": "string", "description": "Learner first name entered on onboarding." },
+        "lastName": { "type": "string", "description": "Learner last name entered on onboarding." },
+        "nickname": { "type": "string", "description": "Learner nickname used by AI to address the user properly." },
+        "email": { "type": "string", "description": "Google account email." },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL." },
+        "depthLevel": {
+          "type": "string",
+          "enum": ["BEGINNER", "SCHOOL", "UNIVERSITY", "ADVANCED", "RESEARCH"],
+          "description": "Default learning explanation depth."
+        },
+        "answerMode": {
+          "type": "string",
+          "enum": ["CONCISE", "DETAILED", "STEP_BY_STEP"],
+          "description": "Preferred AI response mode."
+        },
+        "focusSubjects": { "type": "array", "description": "Bounded list of selected subjects/biology domains." },
+        "memoryEnabled": { "type": "boolean", "description": "Global toggle for AI Learning Memory." },
+        "onboardingDone": { "type": "boolean", "description": "Indicates initial depth level selection was completed." },
+        "serviceTier": {
+          "type": "string",
+          "enum": ["FREE", "PREMIUM"],
+          "description": "Service plan tier managed centrally (immutable on client)."
+        },
+        "aiCallsToday": { "type": "integer", "description": "Daily AI message counter." },
+        "visionCallsToday": { "type": "integer", "description": "Daily vision analysis counter." },
+        "visualCallsToday": { "type": "integer", "description": "Daily visual diagram/illustration counter." },
+        "lastUsageDate": { "type": "string", "description": "ISO date for daily quota window." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "depthLevel", "answerMode", "memoryEnabled", "onboardingDone", "serviceTier", "aiCallsToday", "visionCallsToday", "visualCallsToday", "lastUsageDate", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Multi-turn AI conversation thread for Learning Assistant, Biology Intelligence, or Research Assistant.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "module": { "type": "string", "enum": ["ASSISTANT", "BIOLOGY", "RESEARCH"] },
+        "bioDomain": { "type": "string" },
+        "depthLevel": { "type": "string", "enum": ["BEGINNER", "SCHOOL", "UNIVERSITY", "ADVANCED", "RESEARCH"] },
+        "answerMode": { "type": "string", "enum": ["CONCISE", "DETAILED", "STEP_BY_STEP"] },
+        "lastMessagePreview": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "module", "bioDomain", "depthLevel", "answerMode", "lastMessagePreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a conversation, including optional structured visual diagram payload.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "ASSISTANT"] },
+        "text": { "type": "string" },
+        "answerMode": { "type": "string", "enum": ["CONCISE", "DETAILED", "STEP_BY_STEP"] },
+        "depthLevel": { "type": "string", "enum": ["BEGINNER", "SCHOOL", "UNIVERSITY", "ADVANCED", "RESEARCH"] },
+        "attachedImageAnalyzed": { "type": "boolean" },
+        "visualType": { "type": "string", "enum": ["NONE", "DIAGRAM", "FLOWCHART", "COMPARISON", "CHART"] },
+        "visualTitle": { "type": "string" },
+        "visualSubtitle": { "type": "string" },
+        "visualNodes": { "type": "array" },
+        "visualLinks": { "type": "array" },
+        "visualMetrics": { "type": "array" },
+        "citations": { "type": "array", "description": "Verified peer-reviewed academic citations fetched from OpenAlex/PubMed." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "answerMode", "depthLevel", "attachedImageAnalyzed", "visualType", "createdAt"]
+    },
+    "TeachingLesson": {
+      "title": "TeachingLesson",
+      "description": "Structured step-by-step AI Teaching Studio session with resume progress and inline questions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "topic": { "type": "string" },
+        "subject": { "type": "string" },
+        "depthLevel": { "type": "string", "enum": ["BEGINNER", "SCHOOL", "UNIVERSITY", "ADVANCED", "RESEARCH"] },
+        "currentStepIndex": { "type": "integer" },
+        "totalSteps": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "summary": { "type": "string" },
+        "steps": { "type": "array" },
+        "sideQuestions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "topic", "subject", "depthLevel", "currentStepIndex", "totalSteps", "completed", "summary", "steps", "sideQuestions", "createdAt", "updatedAt"]
+    },
+    "LearningMemory": {
+      "title": "LearningMemory",
+      "description": "Filtered personal learning memory item across Long-term, Learning, and Knowledge layers.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "layer": { "type": "string", "enum": ["LONG_TERM", "LEARNING", "KNOWLEDGE"] },
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "needsReview": { "type": "boolean" },
+        "sourceConversationId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "layer", "category", "title", "content", "needsReview", "sourceConversationId", "createdAt", "updatedAt"]
+    },
+    "StudyPlan": {
+      "title": "StudyPlan",
+      "description": "AI-generated or user-edited study plan with prioritized sub-topics and progress percentage.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "goal": { "type": "string" },
+        "subject": { "type": "string" },
+        "totalDays": { "type": "integer" },
+        "targetDate": { "type": "string" },
+        "items": { "type": "array" },
+        "progressPercent": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "goal", "subject", "totalDays", "targetDate", "items", "progressPercent", "createdAt", "updatedAt"]
+    },
+    "ScheduleItem": {
+      "title": "ScheduleItem",
+      "description": "Smart Timetable entry for classes, study blocks, activities, exams, and deadlines.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["CLASS", "STUDY", "ACTIVITY", "EXAM", "DEADLINE"] },
+        "dateIso": { "type": "string" },
+        "dayOfWeek": { "type": "integer" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "notes": { "type": "string" },
+        "reminderEnabled": { "type": "boolean" },
+        "linkedPlanId": { "type": "string" },
+        "linkedPlanItemId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "dateIso", "dayOfWeek", "startTime", "endTime", "notes", "reminderEnabled", "linkedPlanId", "linkedPlanItemId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, learning preferences, depth level, and usage counters."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "AI Assistant, Biology Intelligence, and Research Assistant conversations."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Individual messages and structured visual diagrams inside a conversation."
+    },
+    "/users/{userId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/TeachingLesson" },
+      "description": "AI Teaching Studio multi-step lessons with resume progress."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/LearningMemory" },
+      "description": "Filtered personal learning memories across Long-term, Learning, and Knowledge layers."
+    },
+    "/users/{userId}/study_plans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlan" },
+      "description": "Smart Study Planner documents with sub-topic items and completion tracking."
+    },
+    "/users/{userId}/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/ScheduleItem" },
+      "description": "Smart Timetable schedules linked optionally to study plan items."
+    }
+  }
+}

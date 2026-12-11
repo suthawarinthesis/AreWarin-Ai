@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">AreWarin AI</string>
+    <string name="tagline">Your Personal AI Learning Companion</string>
+    <string name="greeting_prompt">วันนี้อยากเรียนรู้อะไร?</string>
+    <string name="sign_in_google">เข้าสู่ระบบด้วย Google</string>
+    <string name="privacy_temp_image">ภาพที่แนบจะถูกประมวลผลชั่วคราวด้วย AI เพื่อวิเคราะห์โจทย์หรือแผนภาพเท่านั้น และจะไม่ถูกบันทึกถาวรบนเซิร์ฟเวอร์</string>
+    <string name="ai_illustration_disclaimer">ภาพประกอบเพื่อการเรียนรู้โดย AI — ไม่ใช่ภาพหลักฐานการทดลองจริง</string>
+</resources>
